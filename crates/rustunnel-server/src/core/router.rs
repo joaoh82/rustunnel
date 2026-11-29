@@ -1104,7 +1104,7 @@ impl TunnelCore {
 // ── utility ───────────────────────────────────────────────────────────────────
 
 /// Platform labels a customer tunnel must not claim. Occupying
-/// `admin.rustunnel.com` or `login.rustunnel.com` is a phishing risk.
+/// `admin.edge.rustunnel.com` or `login.edge.rustunnel.com` is a phishing risk.
 ///
 /// Compared as ASCII-lowercase. Nameserver labels are not listed here:
 /// [`is_reserved_nameserver_label`] reserves `ns` plus an optional digit
@@ -1122,6 +1122,12 @@ const RESERVED_SUBDOMAINS: &[&str] = &[
     "status",
     "docs",
     "mail",
+    // Live region hosts (`eu.edge.rustunnel.com` and the same for `us` / `ap`).
+    // Two characters, so the length rule already rejects them; they stay on
+    // this list so that remains true if the minimum changes.
+    "eu",
+    "us",
+    "ap",
 ];
 
 /// `true` when `lower` is `ns` or `ns` followed only by digits.
@@ -1546,6 +1552,9 @@ mod tests {
             "status",
             "docs",
             "mail",
+            "eu",
+            "us",
+            "ap",
         ] {
             let err = validate_subdomain(s).expect_err(s);
             assert!(
