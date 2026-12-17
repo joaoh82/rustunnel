@@ -8,7 +8,7 @@ rustunnel is a self-hosted secure tunnel server written in Rust (similar to ngro
 
 ## Parent project
 
-**Parent project:** [rustunnel](/Users/joaoh82/projects/rustunnel/CLAUDE.md) — read for shared dev commands, env vars, cross-service architecture, **and the global working guidelines** (never-touch-main, task management, pull-request registration, reserved ports, engineering defaults). Those guideline sections live only in the parent `CLAUDE.md` — this file does not duplicate them.
+**Parent project:** [rustunnel](../CLAUDE.md) (`../CLAUDE.md`, repo `joaoh82/rustunnel-parent`) — read for the sub-project map, cross-service architecture, **and the global working guidelines** (never-touch-main, task management, pull-request registration, reserved ports, knowledge base). Those guideline sections live only in the parent `CLAUDE.md` — this file does not duplicate them.
 
 ### How I fit in
 
@@ -218,33 +218,4 @@ GitHub Actions (`.github/workflows/ci.yml`) runs on every push/PR:
 
 ## Knowledge Base
 
-This project shares its knowledge base with its parent (rustunnel). Do **not** create a separate `projects/rustunnel-core/` folder — entries about this child go in the parent's folder.
-
-Project knowledge lives in the private repo **`joaoh82/projects-knowledge`**, cloned at `~/projects/projects-knowledge` (clone to the same path in cloud environments). Follow the repo workflow described in the parent `CLAUDE.md`: pull before writing, work only in the repo working tree (never via the Obsidian vault path), read only this project's folder, and commit + push at session end if anything changed (this notes repo is exempt from the never-touch-`main` rule).
-
-### Project-specific — `~/projects/projects-knowledge/projects/rustunnel/`
-
-- **Code (this child):** `/Users/joaoh82/projects/rustunnel/rustunnel`
-- **Code (parent meta-repo):** `/Users/joaoh82/projects/rustunnel`
-- **Context (read first):** `~/projects/projects-knowledge/projects/rustunnel/context.md`
-- **Notes (running journal):** `~/projects/projects-knowledge/projects/rustunnel/notes.md`
-- **Project wiki:** `~/projects/projects-knowledge/projects/rustunnel/wiki/`
-
-**How to use each:**
-
-- `context.md` — stable background (product goals, stakeholders, domain). Read before starting non-trivial work. Update only when underlying facts change.
-- `notes.md` — append-only dated journal. Add entries under `## YYYY-MM-DD` headings for decisions, blockers, TODOs, and incidents — anything worth preserving but not stable enough for `context.md`. Notes about *this child crate* still go here, in the parent's `notes.md`.
-- `wiki/` — reference sub-docs (e.g. `Architecture.md`, `Local Dev Setup.md`, `Tech Services.md`). Create new files as topics emerge. Child-specific reference material can live here too — prefix the filename with the child name (e.g. `rustunnel-core — Local Dev Setup.md`) when disambiguation helps.
-
-**When to save:**
-
-- New stable fact about the product/domain → update the parent's `context.md`.
-- A decision, incident, or working note → append a dated entry to the parent's `notes.md`.
-- Reusable reference material (setup steps, credential locations, architecture) → new/updated file in the parent's `wiki/`.
-
-### Cross-project knowledge — `~/Documents/josh-obsidian-synced/vault/` (Obsidian machines only)
-
-- **General wiki:** `~/Documents/josh-obsidian-synced/vault/wiki/` — start at `_master-index.md`, then drill into the relevant topic's `_index.md`.
-- **Raw dumps:** `~/Documents/josh-obsidian-synced/vault/raw/` — drop unprocessed research here as `YYYY-MM-DD-{slug}.md`.
-
-Read the general wiki when the question isn't specific to this project. Drop raw research or imported notes into `vault/raw/` so it's captured even before it's distilled. This vault has not moved to the knowledge repo — it only exists on machines with the Obsidian vault; if the path doesn't exist, skip it.
+Shared with the parent project: see the Knowledge Base section of the parent `CLAUDE.md` (`../CLAUDE.md`, repo `joaoh82/rustunnel-parent`). Entries about this repo go in the parent's `rustunnel` folder; don't create a separate one.

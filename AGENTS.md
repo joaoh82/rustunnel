@@ -3,7 +3,7 @@
 > **`CLAUDE.md` in this directory is the source of truth.** Read it in full
 > before doing any work here — it contains the working guidelines (git/branch
 > rules, knowledge base, task management, pull-request registration, reserved
-> ports, engineering defaults) and points to the parent `rustunnel` `CLAUDE.md`
+> ports) and points to the parent `rustunnel` `CLAUDE.md`
 > for the rest. If anything in this file conflicts with `CLAUDE.md`,
 > `CLAUDE.md` wins.
 
